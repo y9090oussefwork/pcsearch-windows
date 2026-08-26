@@ -9,7 +9,7 @@
     <ProjectReference Include="..\PCSearch.Media\PCSearch.Media.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="NAudio" Version="3.0.1" />
     <PackageReference Include="Whisper.net" Version="1.7.4" />
     <PackageReference Include="Whisper.net.Runtime" Version="1.7.4" />
     <PackageReference Include="Whisper.net.Runtime.NoAvx" Version="1.7.4" />
