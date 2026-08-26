@@ -35,3 +35,7 @@ the signed-in user.
 
 The release contains `PCSearch-Setup.exe` and `PCSearch-Setup.exe.sha256`.
 Compare the checksum before running the installer.
+
+- Source commit: `615f65d9a643c76a8896816eeb75a2e2a4d77c59`
+- Installer size: 791,531,237 bytes (754.86 MiB)
+- SHA-256: `6366D3E37672BDEA64615BD5F8BFC348040D0413494DBFBB3C28822AE690CED6`

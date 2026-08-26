@@ -10,8 +10,8 @@ Public Beta downloads are attached to the
 | Property | Value |
 |---|---|
 | Version | 1.3.0 |
-| Size | 791,339,797 bytes |
-| SHA-256 | `4A8F0B8128CAC2762E38A8CF8176632F9A84FB307780A23A8603837309582AC8` |
+| Size | 791,531,237 bytes (754.86 MiB) |
+| SHA-256 | `6366D3E37672BDEA64615BD5F8BFC348040D0413494DBFBB3C28822AE690CED6` |
 | Runtime | Self-contained Windows x64 |
 | Network needed at install/run time | No |
 | Authenticode | Not signed |
@@ -50,8 +50,8 @@ user's index/settings. The wizard separately asks whether to remove the current
 account's local PCSearch data, defaulting to **No**. Silent removal can opt in
 with `/REMOVEUSERDATA`; purge validation never targets indexed source files.
 
-The current 1.3.0 payload was built from the working tree based on commit
-`e7cf162d9a4dcb6962d56d3411f08f5b0eb6a1d1`. Every PCSearch executable reports
+The current 1.3.0 payload was built from public source commit
+`615f65d9a643c76a8896816eeb75a2e2a4d77c59`. Every PCSearch executable reports
 that version and revision. A warning-free Release build, 123 automated tests,
 and English and Arabic first-run/restart/search/index-management/purge acceptance
 passed. The 1.3.0 indexing changes also have dedicated coverage for durable

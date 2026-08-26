@@ -4,12 +4,12 @@
   "channel": "beta.1",
   "platform": "Windows x64",
   "builtAt": "2026-08-26",
-  "sourceCommit": "pending-release-build",
+  "sourceCommit": "615f65d9a643c76a8896816eeb75a2e2a4d77c59",
   "automatedTestsPassed": 123,
   "installer": {
     "name": "PCSearch-Setup.exe",
-    "sizeBytes": 791339797,
-    "sha256": "4A8F0B8128CAC2762E38A8CF8176632F9A84FB307780A23A8603837309582AC8",
+    "sizeBytes": 791531237,
+    "sha256": "6366D3E37672BDEA64615BD5F8BFC348040D0413494DBFBB3C28822AE690CED6",
     "authenticode": "not-signed"
   },
   "knownReleaseGates": [
