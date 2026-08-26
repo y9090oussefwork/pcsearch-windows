@@ -7,6 +7,7 @@
 **Find files by name, words, meaning, or image — privately, locally, and quickly.**
 
 [![Status: active development](https://img.shields.io/badge/status-active%20development-orange)](ROADMAP.md)
+[![Build and test](https://github.com/y9090oussefwork/pcsearch-windows/actions/workflows/build-and-test.yml/badge.svg?branch=main)](https://github.com/y9090oussefwork/pcsearch-windows/actions/workflows/build-and-test.yml)
 [![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-2f6fed)](INSTALLER.md)
 [![Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)](BUILDING.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2b8a5a)](LICENSE)
