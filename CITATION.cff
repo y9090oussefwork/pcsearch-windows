@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "PCSearch — Private, Offline File Search for Windows"
+message: "If PCSearch helps your work, please cite the repository or link to it."
+type: software
+authors:
+  - name: "PCSearch contributors"
+repository-code: "https://github.com/y9090oussefwork/pcsearch-windows"
+url: "https://github.com/y9090oussefwork/pcsearch-windows"
+license: MIT
+version: 1.3.0-beta.1
+date-released: 2026-08-26
+keywords:
+  - Windows
+  - file search
+  - local-first
+  - offline AI
+  - Arabic OCR
+  - semantic search
+  - visual search

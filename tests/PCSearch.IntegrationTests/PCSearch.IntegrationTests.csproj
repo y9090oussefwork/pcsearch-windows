@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PCSearch.Core\PCSearch.Core.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Content\PCSearch.Content.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.ContentWorker\PCSearch.ContentWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Database\PCSearch.Database.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Duplicates\PCSearch.Duplicates.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.DuplicateWorker\PCSearch.DuplicateWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Indexer\PCSearch.Indexer.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Media\PCSearch.Media.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.MediaWorker\PCSearch.MediaWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Ocr\PCSearch.Ocr.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.OcrWorker\PCSearch.OcrWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Organizer\PCSearch.Organizer.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Semantic\PCSearch.Semantic.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.SemanticWorker\PCSearch.SemanticWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Visual\PCSearch.Visual.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.VisualWorker\PCSearch.VisualWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\PCSearch.Windows\PCSearch.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup><Using Include="Xunit" /></ItemGroup>
+</Project>

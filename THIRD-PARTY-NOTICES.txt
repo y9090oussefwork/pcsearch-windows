@@ -1,0 +1,174 @@
+PCSearch third-party notices
+============================
+
+PCSearch 1.3.0 redistributes the following components for fully offline
+full-text, OCR, semantic, visual, face, and media transcript search. PCSearch
+reads indexed source files without modifying them.
+
+Full-text extraction
+--------------------
+
+- DocumentFormat.OpenXml 3.5.1 and DocumentFormat.OpenXml.Framework 3.5.1
+  Copyright (c) Microsoft Corporation. MIT License.
+  https://github.com/dotnet/Open-XML-SDK
+- System.IO.Packaging (transitive dependency of the Open XML SDK)
+  Copyright (c) .NET Foundation and Contributors. MIT License.
+  https://github.com/dotnet/runtime
+- PdfPig 0.1.16 and its component assemblies
+  Copyright (c) UglyToad contributors. Apache License 2.0.
+  Source revision a7bb35662bbbf405efddad50aedc9bcdcf515afc.
+  https://github.com/UglyToad/PdfPig
+
+Offline OCR
+-----------
+
+- Tesseract .NET wrapper 5.2.0
+  Copyright 2012-2022 Charles Weld. Apache License 2.0.
+  https://github.com/charlesw/tesseract
+- Tesseract OCR native engine, redistributed by the wrapper
+  Copyright the Tesseract contributors. Apache License 2.0.
+  https://github.com/tesseract-ocr/tesseract
+- InteropDotNet, incorporated by the Tesseract wrapper
+  Copyright 2014 Andrey Akinshin. MIT License.
+  https://github.com/AndreyAkinshin/InteropDotNet
+- Leptonica, redistributed by the Tesseract wrapper
+  Copyright (C) 2001 Leptonica. Two-clause BSD-style license.
+  https://github.com/DanBloomberg/leptonica
+- Arabic and English tessdata_fast models, repository revision
+  87416418657359cb625c412a48b6e1d6d41c29bd.
+  Copyright the Tesseract contributors. Apache License 2.0.
+  https://github.com/tesseract-ocr/tessdata_fast
+- PDFtoImage 5.4.0
+  Copyright its contributors. MIT License.
+  Source revision 5948628cb2cf7d070c7fd28b1b4496db39e3afcd.
+  https://github.com/sungaila/PDFtoImage
+- SkiaSharp and SkiaSharp.NativeAssets.Win32 4.150.1
+  Copyright Microsoft Corporation. MIT License. The native Skia notices are
+  reproduced in Licenses\SkiaSharp-THIRD-PARTY-NOTICES.txt.
+  Source revision c3e4f4c20e1f23ab74d31a8838a5bd6dc55365f2.
+  https://github.com/mono/SkiaSharp
+- bblanchon.PDFium.Win32 152.0.7961
+  Copyright Benoit Blanchon 2017-2025. Apache License 2.0.
+  Source revision c6529b58791d142002f819beb46e370e668797d7.
+  https://github.com/bblanchon/pdfium-binaries
+
+Offline semantic search
+-----------------------
+
+- multilingual-e5-small, pinned repository revision
+  0e60b8d9d2166d80387f86e3b48ec9ced55f4d15. The model repository declares
+  the MIT License and describes support for 94 languages. PCSearch ships the
+  quantized ONNX graph plus the SentencePiece tokenizer, and applies the
+  upstream query/passage prefixes locally.
+  https://huggingface.co/intfloat/multilingual-e5-small
+- Microsoft.ML.OnnxRuntime 1.29.0
+  Copyright (c) Microsoft Corporation. MIT License. Complete upstream
+  third-party notices are reproduced in
+  Licenses\ONNXRuntime-ThirdPartyNotices.txt.
+  https://github.com/microsoft/onnxruntime
+- Microsoft.ML.Tokenizers 2.0.0
+  Copyright (c) Microsoft Corporation. MIT License. Complete upstream
+  third-party notices are reproduced in
+  Licenses\Microsoft.ML.Tokenizers-THIRD-PARTY-NOTICES.txt.
+  https://github.com/dotnet/machinelearning
+- Hnsw.Net 0.1.4, source revision
+  180849906276e9c0127b7ee8b4994aea86a5e504. Copyright its contributors.
+  MIT License. The algorithm and reference acknowledgements are reproduced in
+  Licenses\Hnsw.Net-THIRD-PARTY-NOTICES.md.
+  https://github.com/ericstj/Hnsw.Net
+
+Offline visual semantic search
+------------------------------
+
+- SigLIP 2 Base/32 at 256 px, `google/siglip2-base-patch32-256`, distributed
+  under the Apache License 2.0. PCSearch ships separate int8 text and vision
+  ONNX graphs plus the Gemma SentencePiece tokenizer from the pinned
+  `onnx-community/siglip2-base-patch32-256-ONNX` export revision
+  7efccb86b5b6601bfe9e14326e1c11b40b68d44c. The model is used locally for
+  multilingual text-to-image retrieval; PCSearch normalizes embeddings and
+  does not use a remote inference provider.
+  https://huggingface.co/google/siglip2-base-patch32-256
+  https://huggingface.co/onnx-community/siglip2-base-patch32-256-ONNX
+- The same Microsoft.ML.OnnxRuntime, Microsoft.ML.Tokenizers, and Hnsw.Net
+  components listed above run the isolated CPU worker and persistent visual
+  index. No additional native runtime or GPU provider is bundled.
+
+Offline vector backend
+----------------------
+
+- Alibaba Zvec 0.6.0, pinned commit
+  ec8a78ee08b14a0b8c94158ffc1de42cd3f97f6d, Apache License 2.0. PCSearch
+  ships the Windows x64 native C API as an optional vector-index backend and
+  preserves the existing Hnsw.Net backend as the default/fallback. Zvec's
+  required Unicode and pyglass notices are reproduced in
+  Licenses\Zvec-NOTICE.txt.
+  https://github.com/alibaba/zvec
+- ZVec.NET 1.0.0-beta.5+zvec.0.6.0, Copyright 2026 Ahmed Samir Abd ELAAL @
+  Adam Systems - Egypt, Apache License 2.0. The NuGet manifest pins managed
+  source commit 308d485e4b12fc70722cbc50c568a4e9d34a3be4. This is a community
+  binding around the official Zvec native C API, not an Alibaba-authored .NET
+  SDK. Its notice is reproduced in Licenses\ZVec.NET-NOTICE.txt.
+  https://github.com/ahmedSamir50/AdamSystems.ZVec.NET
+
+Offline face search
+-------------------
+
+- YuNet `face_detection_yunet_2023mar.onnx`, pinned OpenCV model repository
+  revision 3cc26e7f1014a5ee5d74a42acee58bafc9d0a310. Copyright (c) 2020
+  Shiqi Yu. MIT License reproduced in Licenses\YuNet-MIT.txt.
+  https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+- Intel Open Model Zoo `face-reidentification-retail-0095`, official 2023.0
+  FP16 weights described by repository revision
+  4d4266fbbb7eb5ab80944c2800d7f304868d573d. Apache License 2.0. PCSearch
+  ships a format-only ONNX conversion whose exact source and output hashes are
+  installed as FaceWorker\MODEL-MANIFEST.md.
+  https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel/face-reidentification-retail-0095
+- OpenCvSharp4.Windows 4.13.0.20260627, managed source commit
+  b161e7e012f5101f6d5dc68a835c59db6cc88b18, including its pinned OpenCV
+  Windows runtime. Copyright 2008-2026 shimat and contributors. Apache License
+  2.0. It is confined to the ordinary-user face worker.
+  https://github.com/shimat/opencvsharp
+
+Offline audio and video transcript search
+-----------------------------------------
+
+- OpenAI Whisper `tiny` multilingual model converted by whisper.cpp and
+  quantized as `q5_1`, pinned to the `ggerganov/whisper.cpp` repository
+  revision 5359861c739e955e79d9a303bcbc70fb988958b1. The Whisper code and
+  model weights and the whisper.cpp conversion/runtime are MIT licensed.
+  PCSearch bundles `ggml-tiny-q5_1.bin` and verifies its SHA-256 before use.
+  https://github.com/openai/whisper
+  https://github.com/ggml-org/whisper.cpp
+- Whisper.net 1.7.4 and its CPU/CPU-NoAVX whisper.cpp native runtimes,
+  Copyright (c) 2024 sandrohanea. MIT License. The pinned version retains the
+  Windows 10-compatible runtime contract used by PCSearch.
+  https://github.com/sandrohanea/whisper.net
+- NAudio 2.3.0, Copyright Mark Heath and contributors. MIT License. PCSearch
+  uses Windows Media Foundation decoding to extract the audio stream from
+  supported audio/video containers and resample it to bounded 16 kHz mono PCM.
+  https://github.com/naudio/NAudio
+
+Offline prerequisite
+--------------------
+
+- Microsoft Visual C++ 2015-2022 Redistributable (x64), version 14.44.35211.0,
+  is installed from Microsoft's Authenticode-signed offline redistributable
+  under the applicable Microsoft license terms. It is required by the native
+  Tesseract/Leptonica binaries.
+
+Applicable license and attribution texts are installed under Licenses:
+
+- Licenses\MIT.txt
+- Licenses\Apache-2.0.txt
+- Licenses\Leptonica-BSD.txt
+- Licenses\Tesseract-InteropDotNet-Notice.txt
+- Licenses\SkiaSharp-THIRD-PARTY-NOTICES.txt
+- Licenses\PdfPig-External-Components.txt
+- Licenses\Multilingual-E5-Small-NOTICE.txt
+- Licenses\ONNXRuntime-ThirdPartyNotices.txt
+- Licenses\Microsoft.ML.Tokenizers-THIRD-PARTY-NOTICES.txt
+- Licenses\Hnsw.Net-THIRD-PARTY-NOTICES.md
+- Licenses\Whisper-MIT-NOTICE.txt
+- Licenses\ZVec.NET-NOTICE.txt
+- Licenses\Zvec-NOTICE.txt
+- Licenses\YuNet-MIT.txt

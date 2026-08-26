@@ -1,0 +1,21 @@
+{
+  "product": "PCSearch",
+  "version": "1.3.0",
+  "channel": "beta.1",
+  "platform": "Windows x64",
+  "builtAt": "2026-08-26",
+  "sourceCommit": "pending-release-build",
+  "automatedTestsPassed": 123,
+  "installer": {
+    "name": "PCSearch-Setup.exe",
+    "sizeBytes": 791339797,
+    "sha256": "4A8F0B8128CAC2762E38A8CF8176632F9A84FB307780A23A8603837309582AC8",
+    "authenticode": "not-signed"
+  },
+  "knownReleaseGates": [
+    "Authenticode signing",
+    "Clean Windows 10 and Windows 11 validation",
+    "Physical removable-drive validation",
+    "Final elevated v1.3.0 upgrade/uninstall/reinstall lifecycle"
+  ]
+}

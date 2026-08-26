@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/y9090oussefwork/pcsearch-windows/security/advisories/new
+    about: Report security issues privately. Do not open a public exploit report.
+  - name: Arabic guide / الدليل العربي
+    url: https://github.com/y9090oussefwork/pcsearch-windows/blob/main/docs/README.ar.md
+    about: Installation, privacy, and feature overview in Arabic.

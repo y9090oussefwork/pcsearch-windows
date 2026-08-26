@@ -1,0 +1,15 @@
+multilingual-e5-small model notice
+==================================
+
+Model: intfloat/multilingual-e5-small
+Pinned repository revision: 0e60b8d9d2166d80387f86e3b48ec9ced55f4d15
+Source: https://huggingface.co/intfloat/multilingual-e5-small
+License metadata: MIT
+
+PCSearch redistributes the pinned quantized ONNX graph and its SentencePiece
+tokenizer for fully offline semantic search. The upstream model card describes
+support for 94 languages and requires the "query: " and "passage: " prefixes
+used by PCSearch. The generic MIT license text is installed as MIT.txt.
+
+The model is provided without warranty. Its output is used only to rank local
+search candidates; PCSearch does not upload source text or embeddings.

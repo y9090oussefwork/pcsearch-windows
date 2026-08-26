@@ -1,0 +1,13 @@
+Tesseract .NET wrapper and InteropDotNet notice
+================================================
+
+Tesseract .NET wrapper
+Copyright 2012-2022 Charles Weld.
+Licensed under the Apache License, Version 2.0. The complete license is in
+Apache-2.0.txt.
+
+InteropDotNet
+Copyright 2014 Andrey Akinshin.
+Project URL: https://github.com/AndreyAkinshin/InteropDotNet
+Distributed under the MIT License. The complete license is in MIT.txt.
+

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">PCSearch — Private, Offline File Search for Windows</title>
+  <desc id="description">A quiet Windows desktop search instrument showing a local search result and a healthy local index.</desc>
+  <rect width="1280" height="640" fill="#F3F5F7"/>
+  <rect y="0" width="1280" height="6" fill="#2F6FED"/>
+
+  <g transform="translate(72 92)">
+    <rect width="68" height="68" rx="16" fill="#EAF0FF"/>
+    <circle cx="31" cy="30" r="13" fill="none" stroke="#2F6FED" stroke-width="5"/>
+    <path d="M41 40l13 13" fill="none" stroke="#2F6FED" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="164" y="122" font-size="24" font-weight="700" fill="#17212B">PCSearch</text>
+    <text x="164" y="151" font-size="15" fill="#5E6B78">LOCAL INDEX INSTRUMENT</text>
+
+    <text x="72" y="242" font-size="47" font-weight="700" fill="#17212B">Private, offline file search</text>
+    <text x="72" y="298" font-size="47" font-weight="700" fill="#17212B">for Windows.</text>
+    <text x="72" y="350" font-size="21" fill="#5E6B78">Find files by name, content, meaning, or image.</text>
+    <text x="72" y="386" font-size="21" fill="#5E6B78">Your files and search index stay on your computer.</text>
+    <text x="590" y="435" font-size="22" font-weight="600" fill="#2F6FED" direction="rtl">بحث محلي وخصوصي — بالعربية والإنجليزية</text>
+  </g>
+
+  <g transform="translate(712 88)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="496" height="422" rx="18" fill="#FFFFFF" stroke="#D9E0E7" stroke-width="2"/>
+    <rect x="1" y="1" width="494" height="66" rx="17" fill="#FFFFFF"/>
+    <text x="24" y="39" font-size="16" font-weight="700" fill="#17212B">PCSearch</text>
+    <path d="M400 34h14" stroke="#5E6B78" stroke-width="1.5"/>
+    <rect x="431" y="27" width="13" height="13" fill="none" stroke="#5E6B78" stroke-width="1.4"/>
+    <path d="M463 27l13 13m0-13l-13 13" stroke="#5E6B78" stroke-width="1.4"/>
+    <line x1="0" y1="67" x2="496" y2="67" stroke="#D9E0E7"/>
+
+    <rect x="24" y="91" width="448" height="60" rx="12" fill="#FFFFFF" stroke="#2F6FED" stroke-width="2"/>
+    <circle cx="54" cy="121" r="9" fill="none" stroke="#2F6FED" stroke-width="3"/>
+    <path d="M61 128l8 8" fill="none" stroke="#2F6FED" stroke-width="3" stroke-linecap="round"/>
+    <text x="84" y="128" font-size="17" fill="#17212B">quarterly report</text>
+    <rect x="382" y="108" width="67" height="27" rx="7" fill="#EAF0FF"/>
+    <text x="415.5" y="127" font-size="12" text-anchor="middle" fill="#2F6FED">Ctrl L</text>
+
+    <rect x="24" y="171" width="448" height="66" rx="11" fill="#EAF0FF"/>
+    <rect x="42" y="188" width="34" height="32" rx="7" fill="#FFFFFF" stroke="#B8C9F5"/>
+    <path d="M52 197h14v14H52zM55 193h8l3 4H55z" fill="none" stroke="#2F6FED" stroke-width="1.5"/>
+    <text x="91" y="200" font-size="13" font-weight="700" fill="#17212B">Local index</text>
+    <text x="91" y="220" font-size="12" fill="#5E6B78">Selected locations · searchable only on this PC</text>
+    <circle cx="444" cy="204" r="5" fill="#258A57"/>
+    <text x="431" y="209" font-size="12" text-anchor="end" fill="#258A57">Up to date</text>
+
+    <text x="24" y="275" font-size="12" font-weight="700" fill="#5E6B78">BEST MATCH</text>
+    <rect x="24" y="291" width="448" height="88" rx="10" fill="#FFFFFF" stroke="#D9E0E7"/>
+    <rect x="42" y="310" width="48" height="50" rx="7" fill="#F3F5F7"/>
+    <path d="M55 321h17l7 7v22H55z" fill="#FFFFFF" stroke="#5E6B78" stroke-width="1.5"/>
+    <path d="M72 321v8h7" fill="none" stroke="#5E6B78" stroke-width="1.5"/>
+    <text x="106" y="326" font-size="15" font-weight="700" fill="#17212B">Quarterly report — Cairo.docx</text>
+    <text x="106" y="350" font-size="12" fill="#5E6B78">D:\Work\Reports · Document content match</text>
+    <rect x="383" y="333" width="67" height="25" rx="6" fill="#EAF0FF"/>
+    <text x="416.5" y="350" font-size="11" text-anchor="middle" fill="#2F6FED">LOCAL</text>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#5E6B78">
+    <text x="72" y="573">OFFLINE BY DESIGN</text>
+    <circle cx="257" cy="568" r="3" fill="#B2BCC6"/>
+    <text x="274" y="573">ARABIC + ENGLISH</text>
+    <circle cx="451" cy="568" r="3" fill="#B2BCC6"/>
+    <text x="468" y="573">RESUMABLE INDEXING</text>
+    <circle cx="672" cy="568" r="3" fill="#B2BCC6"/>
+    <text x="689" y="573">OPEN SOURCE</text>
+  </g>
+</svg>

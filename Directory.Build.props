@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <Version>1.3.0</Version>
+    <Authors>PCSearch contributors</Authors>
+    <AssemblyTitle>PCSearch - Offline AI File Search for Windows</AssemblyTitle>
+    <Product>PCSearch</Product>
+    <Company>PCSearch contributors</Company>
+    <Copyright>Copyright (c) 2026 PCSearch contributors</Copyright>
+    <Description>Private, offline AI file search for Windows with Arabic and English OCR, semantic and visual search, resumable indexing, duplicate detection, and local-first storage.</Description>
+    <RepositoryUrl>https://github.com/y9090oussefwork/pcsearch-windows</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/y9090oussefwork/pcsearch-windows</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>

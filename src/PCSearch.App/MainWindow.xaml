@@ -1,0 +1,391 @@
+<Window x:Class="PCSearch.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:PCSearch.App"
+        xmlns:vm="clr-namespace:PCSearch.App.ViewModels"
+        Title="PCSearch" Width="1080" Height="720" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource CanvasBrush}"
+        FlowDirection="{DynamicResource App.FlowDirection}"
+        AllowDrop="True" DragOver="OnImageDragOver" Drop="OnImageDrop">
+  <!--
+  THESIS: Search is a live instrument panel; refuse a dashboard of decorative cards.
+  OWN-WORLD: Daylight neutrals, precise blue actions, thin dividers, dense file rows, 8px controls.
+  STORY: Choose one trusted folder, see truthful index state, type, and act on an immediate result.
+  FIRST VIEWPORT: Compact identity rail, dominant search field, one status line, then the result stream.
+  FORM: Windows productivity utility, Operate mode, direction key PCSEARCH-OPERATE-01.
+  EXTENSION: OCR remains a quiet local capability in the utility footer, with a truthful live queue state and one reversible toggle.
+  COLLECTIONS: One compact index-backed selector extends the search flow; no category dashboard, file move, or delete action is introduced.
+  INDEX-MANAGEMENT: One explicit inventory window owns add/remove decisions, availability, indexed counts, and the original-file safety boundary.
+  ORGANIZER: One explicit secondary window owns analysis, dry run, preview, approval, log, and verified undo; search remains primary.
+  VISUAL: One quiet optional local-image capability shares the utility footer; its results remain labeled separately from OCR text.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+  -->
+  <Window.Resources>
+    <vm:ByteSizeConverter x:Key="ByteSizeConverter" />
+    <vm:LocalDateConverter x:Key="LocalDateConverter" />
+    <vm:FileKindConverter x:Key="FileKindConverter" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="72" /><RowDefinition Height="1" /><RowDefinition Height="Auto" />
+      <RowDefinition Height="*" /><RowDefinition Height="38" /><RowDefinition Height="38" />
+    </Grid.RowDefinitions>
+    <Grid Grid.Row="0" Margin="28,0" Background="{DynamicResource SurfaceBrush}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Border Width="38" Height="38" CornerRadius="10" Background="{DynamicResource AccentSoftBrush}" Margin="0,0,12,0">
+          <Viewbox Width="21" Height="21">
+            <Canvas Width="24" Height="24">
+              <Ellipse Width="13" Height="13" Canvas.Left="2" Canvas.Top="2" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.2" />
+              <Line X1="12.5" Y1="12.5" X2="21" Y2="21" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.2"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            </Canvas>
+          </Viewbox>
+        </Border>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="PCSearch" FontSize="19" FontWeight="SemiBold" />
+          <TextBlock Text="{DynamicResource App.Tagline}" Foreground="{DynamicResource MutedBrush}" FontSize="11.5" Margin="0,2,0,0" />
+        </StackPanel>
+      </StackPanel>
+      <ComboBox Grid.Column="1" ItemsSource="{Binding LanguageOptions}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                DisplayMemberPath="DisplayName" MinWidth="112" Height="36" Padding="9,3"
+                AutomationProperties.Name="{DynamicResource App.Language}" />
+    </Grid>
+    <Border Grid.Row="1" Background="{DynamicResource LineBrush}" />
+    <Grid Grid.Row="2" Margin="28,16,28,10">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <TextBlock Text="{DynamicResource Main.SearchHeading}" FontSize="16" FontWeight="SemiBold" />
+        <TextBlock Grid.Column="1" Text="{DynamicResource Main.SearchHint}" FontSize="11.5"
+                   Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+      </Grid>
+      <Border Grid.Row="1" CornerRadius="10" Padding="16,0" Margin="0,7,0,0" Height="54">
+        <Border.Style>
+          <Style TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Style.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </Border.Style>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="30" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+          <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+            <Canvas Width="24" Height="24">
+              <Ellipse Width="13" Height="13" Canvas.Left="2" Canvas.Top="2" Stroke="{DynamicResource MutedBrush}" StrokeThickness="2" />
+              <Line X1="13" Y1="13" X2="21" Y2="21" Stroke="{DynamicResource MutedBrush}" StrokeThickness="2" StrokeStartLineCap="Round" />
+            </Canvas>
+          </Viewbox>
+          <Grid Grid.Column="1">
+            <TextBlock Text="{DynamicResource Main.SearchPlaceholder}" FontSize="18" Foreground="{DynamicResource PlaceholderBrush}"
+                       VerticalAlignment="Center" IsHitTestVisible="False">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+            <TextBox x:Name="SearchBox" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{Binding IsStorageReady}"
+                     BorderThickness="0" Background="Transparent" FontSize="20" Padding="0,15" VerticalContentAlignment="Center"
+                     AutomationProperties.Name="{DynamicResource Main.SearchAutomation}"
+                     ToolTip="{DynamicResource Main.SearchAutomation}" />
+          </Grid>
+          <Border Grid.Column="2" Background="{DynamicResource HoverBrush}" BorderBrush="{DynamicResource LineBrush}"
+                  BorderThickness="1" CornerRadius="5" Padding="8,4" Margin="14,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="Ctrl  L" Foreground="{DynamicResource MutedBrush}" FontSize="10.5" FlowDirection="LeftToRight" />
+          </Border>
+        </Grid>
+      </Border>
+      <Border Grid.Row="2" Margin="0,10,0,0" Padding="12,9" Background="{DynamicResource AccentSoftBrush}"
+              BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="40" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Width="34" Height="34" CornerRadius="8" Background="{DynamicResource SurfaceBrush}" VerticalAlignment="Center">
+              <Viewbox Width="19" Height="19">
+                <Canvas Width="24" Height="24">
+                  <Path Data="M2,7 L9,7 L11,9 L22,9 L22,20 L2,20 Z" Stroke="{DynamicResource AccentBrush}"
+                        StrokeThickness="1.8" StrokeLineJoin="Round" Fill="Transparent" />
+                  <Path Data="M2,7 L2,5 L9,5 L11,7" Stroke="{DynamicResource AccentBrush}"
+                        StrokeThickness="1.8" StrokeLineJoin="Round" Fill="Transparent" />
+                </Canvas>
+              </Viewbox>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="2,0,16,0" VerticalAlignment="Center">
+              <TextBlock Text="{DynamicResource Main.IndexHeading}" FontSize="13" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding RootCaption}" FontSize="11.5" Foreground="{DynamicResource AccentMutedBrush}"
+                         TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+              <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,8,0">
+                <Ellipse.Style>
+                  <Style TargetType="Ellipse">
+                    <Setter Property="Fill" Value="{DynamicResource StatusIdleBrush}" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding StatusTone}" Value="Ready"><Setter Property="Fill" Value="{DynamicResource StatusReadyBrush}" /></DataTrigger>
+                      <DataTrigger Binding="{Binding StatusTone}" Value="Busy"><Setter Property="Fill" Value="{DynamicResource StatusBusyBrush}" /></DataTrigger>
+                      <DataTrigger Binding="{Binding StatusTone}" Value="Error"><Setter Property="Fill" Value="{DynamicResource StatusErrorBrush}" /></DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Ellipse.Style>
+              </Ellipse>
+              <TextBlock x:Name="StatusTextBlock" Text="{Binding StatusText, NotifyOnTargetUpdated=True}"
+                         TargetUpdated="OnLiveRegionTargetUpdated" FontSize="11.5" Foreground="{DynamicResource AccentMutedBrush}"
+                         VerticalAlignment="Center" MaxWidth="220" TextTrimming="CharacterEllipsis"
+                         ToolTip="{Binding StatusText}" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+            <Button Grid.Column="3" Style="{StaticResource ActionButton}" Command="{Binding PauseIndexCommand}"
+                    Height="34" Padding="12,6" Margin="0,0,8,0" VerticalAlignment="Center"
+                    Content="{DynamicResource Main.PauseIndex}"
+                    Visibility="{Binding IsIndexing, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="{DynamicResource Main.PauseIndexAutomation}"
+                    ToolTip="{DynamicResource Main.PauseIndexAutomation}" />
+            <Button Grid.Column="4" Style="{StaticResource PrimaryActionButton}" Command="{Binding ResumeIndexCommand}"
+                    Height="34" Padding="12,6" Margin="0,0,8,0" VerticalAlignment="Center"
+                    Content="{DynamicResource Main.ResumeIndex}"
+                    Visibility="{Binding IsIndexPaused, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    AutomationProperties.Name="{DynamicResource Main.ResumeIndexAutomation}"
+                    ToolTip="{DynamicResource Main.ResumeIndexAutomation}" />
+            <Button Grid.Column="5" Style="{StaticResource PrimaryActionButton}" Click="OnManageIndexLocationsClick"
+                    Height="34" Padding="14,6" VerticalAlignment="Center"
+                    Content="{DynamicResource App.ManageLocations}" IsEnabled="{Binding CanOpenIndexLocations}"
+                    AutomationProperties.Name="{DynamicResource App.ManageLocations}"
+                    ToolTip="{DynamicResource Locations.ManageTooltip}" />
+          </Grid>
+          <TextBlock Grid.Row="1" Text="{Binding IndexProgressDetail}" Margin="40,6,0,0"
+                     FontSize="11" Foreground="{DynamicResource AccentMutedBrush}" TextTrimming="CharacterEllipsis"
+                     ToolTip="{Binding IndexProgressDetail}" />
+          <ProgressBar Grid.Row="2" Height="4" Margin="40,7,0,0" Minimum="0" Maximum="100"
+                       Value="{Binding BusyProgressValue, Mode=OneWay}" IsIndeterminate="{Binding IsBusyProgressIndeterminate, Mode=OneWay}"
+                       Visibility="{Binding IsBusyProgressVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                       AutomationProperties.Name="{DynamicResource Main.BusyProgressAutomation}" />
+        </Grid>
+      </Border>
+      <Grid Grid.Row="3" Margin="2,8,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="{DynamicResource Main.SearchTools}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <TextBlock x:Name="ResultCountTextBlock" Text="{Binding ResultCountText, NotifyOnTargetUpdated=True}"
+                     TargetUpdated="OnLiveRegionTargetUpdated" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                     VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="{DynamicResource Main.SearchByImage}" Click="OnSearchByImageClick" IsEnabled="{Binding IsVisualEnabled}"
+                Style="{StaticResource ActionButton}" Height="32" Padding="11,4" Margin="0,0,8,0" FontSize="12"
+                AutomationProperties.Name="{DynamicResource Main.SearchByImageAutomation}"
+                ToolTip="{DynamicResource Main.SearchByImageTooltip}" />
+        <Button Grid.Column="2" Content="{DynamicResource Main.FindPerson}" Click="OnFindPersonClick" IsEnabled="{Binding FaceActionsAvailable}"
+                Style="{StaticResource ActionButton}" Height="32" Padding="11,4" Margin="0,0,8,0" FontSize="12"
+                AutomationProperties.Name="{DynamicResource Main.FindPersonAutomation}"
+                ToolTip="{DynamicResource Main.FindPersonTooltip}" />
+        <Button Grid.Column="3" Content="{DynamicResource Main.Organize}" Click="OnOrganizerClick" IsEnabled="{Binding OrganizerAvailable}"
+                Style="{StaticResource ActionButton}" Height="32" Padding="11,4" Margin="0,0,8,0" FontSize="12"
+                AutomationProperties.Name="{DynamicResource Main.OrganizeAutomation}"
+                ToolTip="{DynamicResource Main.OrganizeTooltip}" />
+        <ComboBox Grid.Column="4" ItemsSource="{Binding Collections}" SelectedItem="{Binding SelectedCollection, Mode=TwoWay}"
+                  MinWidth="196" MaxWidth="260" Height="32" Padding="9,3" FontSize="12"
+                  AutomationProperties.Name="{DynamicResource Main.CollectionAutomation}" ToolTip="{DynamicResource Main.CollectionTooltip}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <Grid MinWidth="164">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                <TextBlock Grid.Column="1" Text="{Binding CountText}" Foreground="{DynamicResource MutedBrush}" />
+              </Grid>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="3" Margin="28,0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="1" CornerRadius="10">
+      <Grid>
+        <ListView x:Name="ResultsList" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}"
+                  Background="Transparent" BorderThickness="0" Padding="0,4" ScrollViewer.CanContentScroll="True"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                  MouseDoubleClick="OnResultDoubleClick" KeyDown="OnResultsKeyDown" AutomationProperties.Name="{DynamicResource Main.SearchResultsAutomation}">
+          <ListView.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{DynamicResource Main.FindSimilar}" Command="{Binding PlacementTarget.DataContext.FindSimilarSelectedCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+              <MenuItem Header="{DynamicResource Main.FindThisPerson}" Click="OnFindSelectedPersonClick" />
+            </ContextMenu>
+          </ListView.ContextMenu>
+          <ListView.ItemContainerStyle>
+            <Style TargetType="ListViewItem">
+              <Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" />
+              <Setter Property="Margin" Value="6,1" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListViewItem">
+                    <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="Transparent"
+                            BorderThickness="1" CornerRadius="7" Padding="12,9">
+                      <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource HoverBrush}" /></Trigger>
+                      <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="Row" Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                        <Setter Property="Foreground" Value="{DynamicResource SelectionTextBrush}" />
+                      </Trigger>
+                      <Trigger Property="IsKeyboardFocused" Value="True">
+                        <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                        <Setter TargetName="Row" Property="BorderThickness" Value="1" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListView.ItemContainerStyle>
+          <ListView.ItemTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="42" /><ColumnDefinition Width="*" /><ColumnDefinition Width="120" /><ColumnDefinition Width="86" /></Grid.ColumnDefinitions>
+                <Border Width="32" Height="32" CornerRadius="7" Background="{DynamicResource FileBadgeBrush}" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Converter={StaticResource FileKindConverter}}" FontSize="9" FontWeight="SemiBold"
+                             Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="2,0,18,0">
+                  <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding FullPath}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"
+                             TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" TextAlignment="Left" />
+                  <TextBlock ui:HighlightedText.Text="{Binding Snippet}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}"
+                             Margin="0,3,0,0" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Snippet}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding ModifiedUtc, Converter={StaticResource LocalDateConverter}}"
+                           FontSize="11.5" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Text="{Binding Size, Converter={StaticResource ByteSizeConverter}}"
+                           FontSize="11.5" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+              </Grid>
+            </DataTemplate>
+          </ListView.ItemTemplate>
+        </ListView>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="470">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Results.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                <DataTrigger Binding="{Binding UiState}" Value="Error"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="{Binding EmptyTitle}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding EmptyDetail}" Margin="0,6,0,0" FontSize="12.5" Foreground="{DynamicResource MutedBrush}"
+                     HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="440" />
+          <Button Click="OnManageIndexLocationsClick" Content="{DynamicResource App.ChooseLocations}"
+                  Margin="0,12,0,0" Height="34" Padding="15,6" HorizontalAlignment="Center"
+                  IsEnabled="{Binding CanOpenIndexLocations}"
+                  AutomationProperties.Name="{DynamicResource App.ChooseLocations}">
+            <Button.Style>
+              <Style TargetType="Button" BasedOn="{StaticResource PrimaryActionButton}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding UiState}" Value="NoRoot"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Button.Style>
+          </Button>
+          <Button Command="{Binding ReindexCommand}" Content="{DynamicResource Main.RetryIndexing}"
+                  Margin="0,12,0,0" HorizontalAlignment="Center" AutomationProperties.Name="{DynamicResource Main.RetryAutomation}">
+            <Button.Style>
+              <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding UiState}" Value="Error"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Button.Style>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="4" Margin="28,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <TextBlock Text="{DynamicResource Main.FaceNotice}"
+                 FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" Margin="0,0,14,0" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <CheckBox Content="{DynamicResource Main.Faces}" IsChecked="{Binding IsFaceEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  VerticalAlignment="Center" FontSize="11" AutomationProperties.Name="{DynamicResource Main.FacesAutomation}"
+                  ToolTip="{DynamicResource Main.FacesTooltip}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <TextBlock Text="{Binding FaceStatusText, NotifyOnTargetUpdated=True}" TargetUpdated="OnLiveRegionTargetUpdated"
+                   FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"
+                   MaxWidth="152" TextTrimming="CharacterEllipsis" ToolTip="{Binding FaceStatusText}"
+                   AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding FaceStatusText}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <Button Content="{DynamicResource Main.People}" Click="OnPeopleClick" IsEnabled="{Binding FaceActionsAvailable}"
+                Style="{StaticResource ActionButton}" Height="26" Padding="10,3" FontSize="11"
+                AutomationProperties.Name="{DynamicResource Main.PeopleAutomation}" />
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="5" Margin="28,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <TextBlock Text="{DynamicResource Main.Shortcuts}" FontSize="11"
+                 Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,14,0" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+        <CheckBox Content="{DynamicResource Main.Ocr}" IsChecked="{Binding IsOcrEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  VerticalAlignment="Center" FontSize="11" AutomationProperties.Name="{DynamicResource Main.OcrAutomation}"
+                  ToolTip="{DynamicResource Main.OcrTooltip}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <TextBlock Text="{Binding OcrStatusText, NotifyOnTargetUpdated=True}" TargetUpdated="OnLiveRegionTargetUpdated"
+                   FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"
+                   MaxWidth="112" TextTrimming="CharacterEllipsis" ToolTip="{Binding OcrStatusText}"
+                   AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding OcrStatusText}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <CheckBox Content="{DynamicResource Main.Visual}" IsChecked="{Binding IsVisualEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  VerticalAlignment="Center" FontSize="11" AutomationProperties.Name="{DynamicResource Main.VisualAutomation}"
+                  ToolTip="{DynamicResource Main.VisualTooltip}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <TextBlock Text="{Binding VisualStatusText, NotifyOnTargetUpdated=True}" TargetUpdated="OnLiveRegionTargetUpdated"
+                   FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"
+                   MaxWidth="112" TextTrimming="CharacterEllipsis" ToolTip="{Binding VisualStatusText}"
+                   AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding VisualStatusText}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <CheckBox Content="{DynamicResource Main.Media}" IsChecked="{Binding IsMediaEnabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  VerticalAlignment="Center" FontSize="11" AutomationProperties.Name="{DynamicResource Main.MediaAutomation}"
+                  ToolTip="{DynamicResource Main.MediaTooltip}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <TextBlock Text="{Binding MediaStatusText, NotifyOnTargetUpdated=True}" TargetUpdated="OnLiveRegionTargetUpdated"
+                   FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"
+                   MaxWidth="112" TextTrimming="CharacterEllipsis" ToolTip="{Binding MediaStatusText}"
+                   AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding MediaStatusText}" />
+        <Border Width="1" Height="14" Background="{DynamicResource LineBrush}" Margin="10,0" />
+        <TextBlock Text="{DynamicResource App.Offline}" FontSize="11" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

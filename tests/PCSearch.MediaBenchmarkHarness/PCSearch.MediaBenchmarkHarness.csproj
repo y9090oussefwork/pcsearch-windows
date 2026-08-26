@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PCSearch.Core\PCSearch.Core.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Database\PCSearch.Database.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Media\PCSearch.Media.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.MediaWorker\PCSearch.MediaWorker.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,108 @@
+<Window x:Class="PCSearch.App.PeopleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource People.Title}" Width="920" Height="640" MinWidth="820" MinHeight="560"
+        FlowDirection="{DynamicResource App.FlowDirection}"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource CanvasBrush}" ShowInTaskbar="False">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" /><RowDefinition Height="1" /><RowDefinition Height="Auto" />
+      <RowDefinition Height="*" /><RowDefinition Height="1" /><RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Margin="28,22,28,18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="{DynamicResource People.Heading}" FontSize="20" FontWeight="SemiBold" />
+        <TextBlock Text="{DynamicResource People.Subtitle}"
+                   Margin="0,5,0,0" FontSize="12.5" Foreground="{DynamicResource MutedBrush}" />
+      </StackPanel>
+      <Button Grid.Column="1" Content="{DynamicResource App.Close}" Style="{StaticResource ActionButton}" Width="82" Height="34"
+              VerticalAlignment="Top" IsCancel="True" AutomationProperties.Name="{DynamicResource People.CloseAutomation}" />
+    </Grid>
+    <Border Grid.Row="1" Background="{DynamicResource LineBrush}" />
+    <Border Grid.Row="2" Margin="28,16,28,14" Padding="12,9" CornerRadius="6"
+            Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+      <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontSize="12"
+                 Foreground="{DynamicResource MutedBrush}" AutomationProperties.LiveSetting="Polite" />
+    </Border>
+    <Border Grid.Row="3" Margin="28,0,28,18" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="250" /></Grid.ColumnDefinitions>
+        <DataGrid ItemsSource="{Binding People}" AutoGenerateColumns="False" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource LineBrush}"
+                  BorderThickness="0" Background="Transparent" RowBackground="Transparent"
+                  AlternatingRowBackground="{DynamicResource HoverBrush}" AlternationCount="2"
+                  CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False"
+                  CanUserResizeRows="False" SelectionMode="Single" SelectionUnit="FullRow"
+                  EnableRowVirtualization="True" AutomationProperties.Name="{DynamicResource People.GroupsAutomation}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{DynamicResource People.Name}" Binding="{Binding Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                Width="2*" />
+            <DataGridTextColumn Header="{DynamicResource People.Photos}" Binding="{Binding PhotoCount}" Width="110" IsReadOnly="True" />
+            <DataGridTextColumn Header="{DynamicResource People.Faces}" Binding="{Binding FaceCount}" Width="100" IsReadOnly="True" />
+          </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers><DataTrigger Binding="{Binding People.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="{DynamicResource People.EmptyTitle}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          <TextBlock Text="{DynamicResource People.EmptyDetail}"
+                     Margin="0,6,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+        <Border Grid.Column="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0,0,0"
+                Padding="18,16" Background="{DynamicResource CanvasBrush}">
+          <StackPanel>
+            <TextBlock Text="{DynamicResource People.Settings}" FontSize="14" FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource People.Scope}" Margin="0,14,0,5" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" />
+            <ComboBox ItemsSource="{Binding Scopes}" DisplayMemberPath="Label" SelectedItem="{Binding SelectedScope, Mode=TwoWay}"
+                      Height="32" AutomationProperties.Name="{DynamicResource People.ScopeAutomation}" />
+            <Grid Margin="0,15,0,5">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+              <TextBlock Text="{DynamicResource People.Threshold}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" />
+              <TextBlock Grid.Column="1" Text="{Binding MatchThreshold, StringFormat={}{0:P0}}" FontSize="11.5" />
+            </Grid>
+            <Slider Minimum="0.35" Maximum="0.95" TickFrequency="0.01" IsSnapToTickEnabled="True"
+                    Value="{Binding MatchThreshold, Mode=TwoWay}" AutomationProperties.Name="{DynamicResource People.ThresholdAutomation}" />
+            <TextBlock Text="{DynamicResource People.ThresholdHelp}"
+                       Margin="0,4,0,0" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource MutedBrush}" />
+            <TextBlock Text="{DynamicResource People.Excluded}" Margin="0,16,0,5" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" />
+            <ListBox ItemsSource="{Binding ExcludedFolders}" SelectedItem="{Binding SelectedExcludedFolder, Mode=TwoWay}"
+                     Height="116" FontSize="11" AutomationProperties.Name="{DynamicResource People.ExcludedAutomation}" />
+            <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+              <Button Content="{DynamicResource People.Add}" Click="OnAddExcludedFolderClick" Style="{StaticResource ActionButton}"
+                      Height="30" MinWidth="72" Padding="10,4" Margin="0,0,6,0" />
+              <Button Content="{DynamicResource People.Remove}" Click="OnRemoveExcludedFolderClick" Style="{StaticResource ActionButton}"
+                      Height="30" MinWidth="78" Padding="10,4" />
+            </StackPanel>
+            <Button Content="{DynamicResource People.Rebuild}" Click="OnRebuildIndexClick" Style="{StaticResource ActionButton}"
+                    Height="34" Margin="0,16,0,0" AutomationProperties.Name="{DynamicResource People.RebuildAutomation}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+    <Border Grid.Row="4" Background="{DynamicResource LineBrush}" />
+    <Grid Grid.Row="5" Margin="28,15,28,18">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{DynamicResource People.Verify}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" />
+        <TextBlock Text="{DynamicResource People.Privacy}"
+                   Margin="0,4,0,0" FontSize="11" Foreground="{DynamicResource MutedBrush}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Content="{DynamicResource People.ClearNames}" Click="OnClearLabelsClick" Style="{StaticResource ActionButton}"
+                MinWidth="92" Height="36" Margin="0,0,8,0" />
+        <Button Content="{DynamicResource People.DeleteData}" Click="OnDeleteDataClick" Style="{StaticResource ActionButton}"
+                MinWidth="112" Height="36" Margin="0,0,8,0" />
+        <Button Content="{DynamicResource People.Refresh}" Click="OnRefreshGroupsClick" Style="{StaticResource ActionButton}"
+                MinWidth="108" Height="36" Margin="0,0,8,0" />
+        <Button Content="{DynamicResource People.Save}" Click="OnSaveLabelsClick" Style="{StaticResource PrimaryActionButton}"
+                MinWidth="108" Height="36" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

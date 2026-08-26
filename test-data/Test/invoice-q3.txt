@@ -1,0 +1,2 @@
+This file exists to validate filename and path metadata search.
+Its contents are intentionally not indexed in the current milestone.

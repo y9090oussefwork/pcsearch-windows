@@ -1,0 +1,21 @@
+Whisper media transcription notices
+===================================
+
+OpenAI Whisper code and model weights
+Copyright (c) 2022 OpenAI
+https://github.com/openai/whisper
+
+whisper.cpp
+Copyright (c) 2023-2026 The ggml authors
+https://github.com/ggml-org/whisper.cpp
+
+Whisper.net 1.7.4
+Copyright (c) 2024 sandrohanea
+https://github.com/sandrohanea/whisper.net
+
+NAudio 2.3.0
+Copyright (c) Mark Heath and contributors
+https://github.com/naudio/NAudio
+
+All four components are distributed under the MIT License. The complete MIT
+license text is installed as Licenses\MIT.txt.

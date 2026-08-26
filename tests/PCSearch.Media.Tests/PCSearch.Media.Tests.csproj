@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PCSearch.Core\PCSearch.Core.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Database\PCSearch.Database.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.Media\PCSearch.Media.csproj" />
+    <ProjectReference Include="..\..\src\PCSearch.MediaWorker\PCSearch.MediaWorker.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup><Using Include="Xunit" /></ItemGroup>
+</Project>

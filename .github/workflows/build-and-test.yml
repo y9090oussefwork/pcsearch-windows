@@ -1,0 +1,35 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source and model pointers
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore PCSearch.sln
+
+      - name: Build Release
+        run: dotnet build PCSearch.sln -c Release --no-restore --nologo
+
+      - name: Run tests serially
+        run: dotnet test PCSearch.sln -c Release --no-build --nologo -m:1 --logger "console;verbosity=minimal"

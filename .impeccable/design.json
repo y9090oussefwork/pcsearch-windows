@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-25T13:21:28.5913383Z",
+  "title": "Design System: PCSearch",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Index Blue", "canonical": "#2F6FED", "tonalRamp": ["#07152E", "#0D2B61", "#17469A", "#2F6FED", "#638FEF", "#94B1F4", "#C5D3FA", "#EEF3FF"] },
+      "canvas": { "role": "neutral", "displayName": "Workspace Canvas", "canonical": "#F3F5F7", "tonalRamp": ["#17191B", "#303438", "#555B61", "#7C848C", "#A5ACB3", "#CCD1D6", "#E3E7EA", "#F8FAFB"] },
+      "surface": { "role": "neutral", "displayName": "Search Surface", "canonical": "#FFFFFF", "tonalRamp": ["#171717", "#333333", "#555555", "#777777", "#999999", "#BBBBBB", "#DDDDDD", "#FFFFFF"] },
+      "ink": { "role": "neutral", "displayName": "Index Ink", "canonical": "#17212B", "tonalRamp": ["#0B1015", "#17212B", "#30404F", "#526371", "#768692", "#A0ABB4", "#CDD3D8", "#F4F6F7"] },
+      "muted": { "role": "neutral", "displayName": "Path Gray", "canonical": "#5E6B78", "tonalRamp": ["#15191D", "#2C343B", "#46515C", "#5E6B78", "#7F8B96", "#A4ADB5", "#CDD2D6", "#F3F5F6"] },
+      "line": { "role": "neutral", "displayName": "Structural Line", "canonical": "#D9E0E7", "tonalRamp": ["#161A1E", "#30363C", "#535B63", "#7B858E", "#A5AEB6", "#C6CDD3", "#D9E0E7", "#F5F7F9"] },
+      "accent-soft": { "role": "primary", "displayName": "Selected Blue Wash", "canonical": "#EAF0FF", "tonalRamp": ["#11182B", "#243156", "#40558B", "#687DB8", "#98A9D7", "#C2CEF0", "#EAF0FF", "#F8FAFF"] },
+      "hover": { "role": "neutral", "displayName": "Hover Wash", "canonical": "#F2F5F9", "tonalRamp": ["#17191C", "#30353B", "#535B64", "#7C858F", "#A5AFB9", "#CBD2D9", "#E5E9ED", "#F7F9FB"] },
+      "file-badge": { "role": "neutral", "displayName": "File Badge", "canonical": "#EEF2F6", "tonalRamp": ["#16191C", "#30353A", "#535A62", "#7C858D", "#A6AEB6", "#C9D0D6", "#E1E6EA", "#F5F7F9"] },
+      "status-ready": { "role": "secondary", "displayName": "Ready Green", "canonical": "#2B8A5A", "tonalRamp": ["#071B11", "#0E3823", "#165838", "#227249", "#2B8A5A", "#5FA77D", "#9BC9AD", "#E6F3EB"] },
+      "status-busy": { "role": "primary", "displayName": "Busy Blue", "canonical": "#2F6FED", "tonalRamp": ["#07152E", "#0D2B61", "#17469A", "#2F6FED", "#638FEF", "#94B1F4", "#C5D3FA", "#EEF3FF"] },
+      "status-error": { "role": "secondary", "displayName": "Error Red", "canonical": "#C23B3B", "tonalRamp": ["#250808", "#4C1010", "#781D1D", "#A12B2B", "#C23B3B", "#D67272", "#E7AAAA", "#FAEBEB"] },
+      "status-idle": { "role": "neutral", "displayName": "Idle Gray", "canonical": "#7A8794", "tonalRamp": ["#15191D", "#2C333A", "#46515A", "#626E7A", "#7A8794", "#9EABB7", "#CBD2D8", "#F2F5F7"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Product Title", "purpose": "Compact identity in the command rail." },
+      "search": { "displayName": "Live Query", "purpose": "Dominant primary-task input." },
+      "body": { "displayName": "Result Body", "purpose": "Filenames and standard control copy." },
+      "label": { "displayName": "Metadata Label", "purpose": "Paths, dates, sizes, state, and shortcuts." }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      { "name": "minimum-window", "value": "760x520" },
+      { "name": "default-window", "value": "1080x720" },
+      { "name": "people-window-minimum", "value": "820x560" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "action-button",
+      "description": "Compact native folder or recovery action.",
+      "html": "<button class=\"ds-action-button\">Choose folder</button>",
+      "css": ".ds-action-button{height:36px;padding:8px 14px;border:1px solid #D9E0E7;border-radius:8px;background:#FFFFFF;color:#17212B;font:13px 'Segoe UI',sans-serif}.ds-action-button:hover{background:#F2F5F9;border-color:#B9C4CF}.ds-action-button:focus-visible{border-color:#2F6FED;outline:none}"
+    },
+    {
+      "name": "Live Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The dominant file-name, path, document-text, related-ideas, and pictured-scene query control.",
+      "html": "<input class=\"ds-search-field\" value=\"red car by the sea\" aria-label=\"Search file names, paths, document text, related ideas, or what appears in images\">",
+      "css": ".ds-search-field{width:100%;padding:15px 16px;border:1px solid #D9E0E7;border-radius:10px;background:#FFFFFF;color:#17212B;font:21px 'Segoe UI',sans-serif}.ds-search-field:hover{border-color:#B9C4CF}.ds-search-field:focus-visible{border-color:#2F6FED;outline:none}"
+    },
+    {
+      "name": "Index Status",
+      "kind": "custom",
+      "description": "Truthful live index state with redundant idle, ready, busy, and error tones.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-status-dot ds-status-ready\"></span>Watching for changes · 3 items indexed</div>",
+      "css": ".ds-status{display:flex;align-items:center;gap:8px;color:#5E6B78;font:12px 'Segoe UI',sans-serif}.ds-status-dot{width:8px;height:8px;border-radius:50%;background:#7A8794}.ds-status-ready{background:#2B8A5A}.ds-status-busy{background:#2F6FED}.ds-status-error{background:#C23B3B}"
+    },
+    {
+      "name": "Result Row",
+      "kind": "custom",
+      "refersTo": "result-row",
+      "description": "Dense file identity, path, optional matched-content snippet, date, and size row.",
+      "html": "<div class=\"ds-result-row\"><b>TXT</b><span><strong>invoice-q3.txt</strong><small>D:\\Test\\invoice-q3.txt</small><small class=\"ds-result-snippet\">…approved <strong>invoice</strong> total…</small></span><time>8/24/2026 2:45 PM</time><em>133 B</em></div>",
+      "css": ".ds-result-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid transparent;border-radius:7px;background:#FFFFFF;color:#17212B;font:14px 'Segoe UI',sans-serif}.ds-result-row:hover{background:#F2F5F9}.ds-result-row:focus-visible{border-color:#2F6FED;outline:none}.ds-result-row>b{padding:10px 4px;border-radius:7px;background:#EEF2F6;color:#5E6B78;font-size:9px;text-align:center}.ds-result-row>span{display:grid;min-width:0}.ds-result-row small,.ds-result-row time,.ds-result-row em{overflow:hidden;color:#5E6B78;font-size:11.5px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}.ds-result-snippet strong{color:#17212B;font-weight:600}"
+    },
+    {
+      "name": "State Panel",
+      "kind": "custom",
+      "description": "Centered no-root, indexing, no-match, or error recovery state.",
+      "html": "<section class=\"ds-state-panel\"><h2>Start typing to search</h2><p>Search by any part of a file name or path.</p></section>",
+      "css": ".ds-state-panel{text-align:center;color:#17212B;font-family:'Segoe UI',sans-serif}.ds-state-panel h2{margin:0;font-size:17px;font-weight:600}.ds-state-panel p{margin:7px 0 0;color:#5E6B78;font-size:12.5px}"
+    },
+    {
+      "name": "Smart Collection Selector",
+      "kind": "input",
+      "description": "Compact native virtual-view selector with indexed counts and truthful duplicate savings.",
+      "html": "<select class=\"ds-collection\" aria-label=\"Smart collection\"><option>All files · 12,408</option><option>Documents · 2,811</option><option>Duplicates · 18 · 624 MB reclaimable</option></select>",
+      "css": ".ds-collection{min-width:196px;max-width:260px;height:32px;padding:3px 9px;border:1px solid #D9E0E7;border-radius:4px;background:#FFFFFF;color:#17212B;font:12px 'Segoe UI',sans-serif}.ds-collection:focus-visible{border-color:#2F6FED;outline:1px solid #2F6FED}"
+    },
+    {
+      "name": "Organizer Preview",
+      "kind": "custom",
+      "description": "Separate linear analyze/dry-run/preview/apply/undo window whose row selection unlocks only after proof.",
+      "html": "<section class=\"ds-organizer\"><header><h2>Smart Organizer</h2><p>Analyze → Suggestions → Dry run &amp; preview → Choose &amp; apply</p></header><table><thead><tr><th>Use</th><th>File</th><th>Context</th><th>Proposed destination</th><th>Dry check</th></tr></thead><tbody><tr><td><input type=\"checkbox\" checked></td><td>Acme brief.docx</td><td>Acme</td><td>Acme\\Acme brief.docx</td><td>Ready · identity verified</td></tr></tbody></table><footer><span>No overwrite · no delete · every apply is logged</span><button>Apply selected</button></footer></section>",
+      "css": ".ds-organizer{border:1px solid #D9E0E7;border-radius:8px;background:#FFFFFF;color:#17212B;font:12px 'Segoe UI',sans-serif}.ds-organizer header,.ds-organizer footer{padding:14px 18px}.ds-organizer h2{margin:0;font-size:20px}.ds-organizer p,.ds-organizer footer span{color:#5E6B78}.ds-organizer table{width:100%;border-collapse:collapse}.ds-organizer th,.ds-organizer td{padding:10px;border-top:1px solid #D9E0E7;text-align:left}.ds-organizer footer{display:flex;align-items:center;justify-content:space-between}.ds-organizer button{padding:8px 14px;border:1px solid #2F6FED;border-radius:8px;background:#2F6FED;color:#FFFFFF}"
+    },
+    {
+      "name": "Local OCR Control",
+      "kind": "custom",
+      "description": "Reversible local OCR toggle with truthful, accessible queue state in the utility footer.",
+      "html": "<div class=\"ds-ocr-control\"><label><input type=\"checkbox\" checked aria-label=\"Enable local OCR\"> OCR</label><span class=\"ds-ocr-divider\"></span><span class=\"ds-ocr-status\" title=\"OCR ready · 12 processed\" aria-label=\"OCR ready · 12 processed\" aria-live=\"polite\">OCR ready · 12 processed</span><span class=\"ds-ocr-divider\"></span><span>Offline by design</span></div>",
+      "css": ".ds-ocr-control{display:flex;align-items:center;justify-content:flex-end;color:#5E6B78;font:11px 'Segoe UI',sans-serif;white-space:nowrap}.ds-ocr-control label{display:flex;align-items:center;gap:5px;color:#17212B}.ds-ocr-control input{accent-color:#2F6FED}.ds-ocr-control label:focus-within{outline:1px solid #2F6FED;outline-offset:2px}.ds-ocr-divider{width:1px;height:14px;margin:0 10px;background:#D9E0E7}.ds-ocr-status{max-width:176px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    },
+    {
+      "name": "Local Visual Search Control",
+      "kind": "custom",
+      "description": "Reversible local image-description search with an independent truthful queue state beside OCR.",
+      "html": "<div class=\"ds-visual-control\"><label><input type=\"checkbox\" checked aria-label=\"Enable local visual search\"> Visual</label><span class=\"ds-visual-divider\"></span><span class=\"ds-visual-status\" title=\"Visual search ready\" aria-label=\"Visual search ready\" aria-live=\"polite\">Visual ready</span></div>",
+      "css": ".ds-visual-control{display:flex;align-items:center;justify-content:flex-end;color:#5E6B78;font:11px 'Segoe UI',sans-serif;white-space:nowrap}.ds-visual-control label{display:flex;align-items:center;gap:5px;color:#17212B}.ds-visual-control input{accent-color:#2F6FED}.ds-visual-control label:focus-within{outline:1px solid #2F6FED;outline-offset:2px}.ds-visual-divider{width:1px;height:14px;margin:0 10px;background:#D9E0E7}.ds-visual-status{max-width:176px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    },
+    {
+      "name": "Local Face Privacy Rail",
+      "kind": "custom",
+      "description": "Explicit selected-folder face enablement with approximate copy, truthful state, and a direct People/privacy exit.",
+      "html": "<div class=\"ds-face-rail\"><span>Face search is approximate, local, and limited to the folder you enable.</span><label><input type=\"checkbox\" aria-label=\"Enable local face search for the selected folder\"> Faces</label><i></i><span aria-live=\"polite\">Face search off</span><i></i><button>People…</button></div>",
+      "css": ".ds-face-rail{display:flex;align-items:center;gap:10px;color:#5E6B78;font:11px 'Segoe UI',sans-serif}.ds-face-rail>span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-face-rail label{color:#17212B;white-space:nowrap}.ds-face-rail input{accent-color:#2F6FED}.ds-face-rail i{width:1px;height:14px;background:#D9E0E7}.ds-face-rail button{height:26px;padding:3px 10px;border:1px solid #D9E0E7;border-radius:8px;background:#FFFFFF;color:#17212B}.ds-face-rail button:hover{background:#F2F5F9}.ds-face-rail button:focus-visible,.ds-face-rail label:focus-within{outline:1px solid #2F6FED;outline-offset:2px}"
+    },
+    {
+      "name": "People Privacy Window",
+      "kind": "custom",
+      "description": "Local approximate groups remain primary while scope, threshold, exclusions, rebuild, labels, and deletion stay explicit.",
+      "html": "<section class=\"ds-people\"><header><h2>People</h2><p>Groups possible matches locally. Names you add never leave this PC.</p></header><div class=\"ds-people-body\"><table><thead><tr><th>Person name</th><th>Photos</th><th>Faces</th></tr></thead><tbody><tr><td>Person 1</td><td>24</td><td>27</td></tr></tbody></table><aside><strong>Face search settings</strong><label>Processing scope<select><option>Selected folders</option></select></label><label>Match threshold<input type=\"range\" value=\"60\"></label><button>Rebuild face index</button></aside></div><footer><span>Approximate grouping · verify before naming</span><button>Clear names</button><button>Delete face data</button><button class=\"ds-primary\">Save changes</button></footer></section>",
+      "css": ".ds-people{border:1px solid #D9E0E7;border-radius:8px;background:#FFFFFF;color:#17212B;font:12px 'Segoe UI',sans-serif}.ds-people header,.ds-people footer{padding:14px 18px}.ds-people h2{margin:0;font-size:20px}.ds-people p,.ds-people footer span{color:#5E6B78}.ds-people-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;border-block:1px solid #D9E0E7}.ds-people table{width:100%;border-collapse:collapse}.ds-people th,.ds-people td{padding:10px;border-bottom:1px solid #D9E0E7;text-align:left}.ds-people aside{display:grid;gap:12px;padding:16px 18px;border-left:1px solid #D9E0E7;background:#F3F5F7}.ds-people aside label{display:grid;gap:5px;color:#5E6B78}.ds-people footer{display:flex;align-items:center;justify-content:flex-end;gap:8px}.ds-people footer span{margin-right:auto}.ds-people button{height:36px;padding:8px 14px;border:1px solid #D9E0E7;border-radius:8px;background:#FFFFFF;color:#17212B}.ds-people .ds-primary{border-color:#2F6FED;background:#2F6FED;color:#FFFFFF}.ds-people button:hover{filter:brightness(.97)}.ds-people button:focus-visible{outline:1px solid #2F6FED;outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Local Index Instrument",
+    "overview": "PCSearch behaves like a precise Windows utility whose state is always readable. The interface is quiet, daylight-oriented, and dense enough for repeated keyboard use. Identity lives in exact alignment, the blue focus/action signal, and the live index state rather than decoration. The system rejects dashboard theater. Search is the dominant control; folder scope, watcher health, results, and recovery sit in one direct reading order. OCR, related-idea search, image semantics, and media transcripts expand the same instrument without adding AI chrome. Version 1.1 adds secondary image-as-query actions and a separate face-privacy rail with explicit selected-folder enablement, approximate wording, and a People/settings window. Semantic failures preserve authoritative lexical results, and the 760x520 main-window minimum remains unchanged.",
+    "keyCharacteristics": [
+      "Native Windows typography and familiar keyboard behavior.",
+      "Cool neutral surfaces with one precise blue signal.",
+      "Thin structural dividers, flat surfaces, and compact file rows.",
+      "Explicit focus, error, empty, indexing, and High Contrast states.",
+      "A quiet, reversible local OCR control with live, accessible queue feedback.",
+      "A quiet, reversible local visual-search control whose state and results remain separate from OCR.",
+      "A separate face-privacy rail with explicit enablement, approximate wording, and direct local data controls.",
+      "One compact index-backed collection selector; no navigation shell or cleanup dashboard.",
+      "One separate proof-gated Organizer preview; no automatic apply, overwrite, or delete action."
+    ],
+    "rules": [
+      { "name": "The Signal Rarity Rule", "body": "Blue communicates focus or active/busy state; green and red are confined to status. None are ambient decoration.", "section": "colors" },
+      { "name": "The Redundant Status Rule", "body": "Status color is supplementary: adjacent copy must name the state, and High Contrast must map every tone to a semantic `SystemColors` brush.", "section": "colors" },
+      { "name": "The System Override Rule", "body": "When Windows High Contrast is enabled, semantic brushes switch to `SystemColors`; hard-coded state colors are not allowed.", "section": "colors" },
+      { "name": "The Filename First Rule", "body": "Filename weight leads; path, date, and size remain visibly secondary.", "section": "typography" },
+      { "name": "The Flat Instrument Rule", "body": "Do not add decorative shadows or glass; state changes must carry the hierarchy.", "section": "elevation" },
+      { "name": "The Stable Focus Geometry Rule", "body": "Preallocate focus outlines in the resting layout, using a transparent row border where needed, so keyboard focus changes color rather than size.", "section": "shapes" },
+      { "name": "The Truthful OCR Queue Rule", "body": "Never imply that OCR is ready while it is disabled, processing, paused, or retrying; show completed work as a session count only when the queue returns to ready.", "section": "components" },
+      { "name": "The Quiet Footer Rule", "body": "OCR may extend the utility footer, but it must not become a settings panel, badge row, progress dashboard, or second status rail.", "section": "components" }
+      ,{ "name": "The Invisible AI Rule", "body": "Local semantic search expands what the primary field can find; it must not create an AI dashboard, mode switch, decorative badge, or failure state that displaces exact results.", "section": "components" }
+      ,{ "name": "The Virtual View Rule", "body": "Collections may change what the result stream shows, but they never move, rename, or delete a file.", "section": "components" }
+      ,{ "name": "The Proof Before Savings Rule", "body": "Reclaimable bytes appear only after full cryptographic equality and physical-identity de-duplication.", "section": "components" }
+      ,{ "name": "The Preview Is the Contract Rule", "body": "Apply may move only selected rows whose exact source and destination appeared in the current successful Dry Run.", "section": "components" }
+      ,{ "name": "The Empty Path Rule", "body": "Apply and Undo never overwrite; a newly occupied path cancels that item and leaves both current files untouched.", "section": "components" }
+      ,{ "name": "The Context Before Category Rule", "body": "Shared project or context cues may earn a suggestion; a matching extension never does by itself.", "section": "components" }
+      ,{ "name": "The Separate Signals Rule", "body": "OCR describes text read from pixels; Visual describes the pictured scene. Neither state or snippet may imply evidence from the other.", "section": "components" }
+      ,{ "name": "The Explicit Query Rule", "body": "An external or indexed image becomes a query only through a deliberate choose, drop, paste, or context-menu action; background visual indexing never changes the user's active query.", "section": "components" }
+      ,{ "name": "The Consent Before Faces Rule", "body": "Face work stays effectively off until the user enables a selected folder; the main search instrument must never imply that personal images were clustered automatically.", "section": "components" }
+      ,{ "name": "The Approximation Is Visible Rule", "body": "Every face-query or clustering surface carries plain-language uncertainty close to the action or result; threshold controls may tune results but never turn similarity into an identity claim.", "section": "components" }
+      ,{ "name": "The Local Label Rule", "body": "People names are optional user-entered labels. Their controls must always stay near clear-label and delete-derived-data exits.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep search, folder scope, watcher state, and results visible in one reading order.",
+      "Do use semantic dynamic resources for every interactive state and preserve High Contrast behavior.",
+      "Do show a visible keyboard focus ring and keep native button Enter semantics.",
+      "Do keep focus geometry stable by changing a reserved border's brush rather than its thickness.",
+      "Do collapse absent snippets and emphasize content matches with weight plus text contrast.",
+      "Do prefer thin dividers and tonal state fills over shadows.",
+      "Do keep the local OCR toggle reversible and pair it with truthful, accessible queue copy.",
+      "Do cap OCR status at 176px, preserve its full tooltip and accessibility name, and verify the footer at 760×520.",
+      "Do describe semantic search as related ideas and keep literal results authoritative and immediately usable.",
+      "Do describe visual scope as what appears in images and keep its control and result signal separate from OCR.",
+      "Do keep image-as-query secondary, reuse the result stream, and omit the source image from its own similar-image results.",
+      "Do keep face enablement, approximate wording, folder scope, threshold, exclusions, and deletion controls visible and understandable without model terminology.",
+      "Do keep collections in one compact selector and show only indexed counts and proven duplicate savings.",
+      "Do keep Organizer in a separate linear preview window and disable row selection until Dry Run proof passes.",
+      "Do repeat source and destination validation immediately before Apply and Undo."
+    ],
+    "donts": [
+      "Don't turn file categories or status metrics into a dashboard of decorative cards.",
+      "Don't expose raw exception text or leave stale results visible during an error.",
+      "Don't communicate ready, busy, error, or idle state by dot color alone.",
+      "Don't announce every intermediate status or result-count update during rapid search/index changes.",
+      "Don't use blue as background decoration; reserve it for focus, selection, and active/busy state.",
+      "Don't add motion, thumbnails, or chrome that delays the result stream.",
+      "Don't let OCR status, filenames, errors, or completed counts crowd out the keyboard shortcut legend or offline assurance.",
+      "Don't move OCR ahead of search, index health, or results in the visual hierarchy.",
+      "Don't expose model names, embeddings, vector indexes, or AI-worker failures in the main search flow.",
+      "Don't add thumbnails, confidence meters, or a separate AI results mode for visual matches.",
+      "Don't imply that a possible face match proves identity, infer names or attributes, or hide face-data deletion behind general settings.",
+      "Don't turn collections into cards, a storage dashboard, or a destructive cleanup mode.",
+      "Don't auto-apply, overwrite, delete, or silently expand Organizer beyond its exact selected-root preview.",
+      "Don't suggest system, application, repository, package/cache, game, linked, hidden, or unknown executable content."
+    ]
+  }
+}

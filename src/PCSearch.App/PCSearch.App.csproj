@@ -1,0 +1,141 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\PCSearch.ico</ApplicationIcon>
+    <AssemblyName>PCSearch</AssemblyName>
+    <RootNamespace>PCSearch.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PCSearch.Core\PCSearch.Core.csproj" />
+    <ProjectReference Include="..\PCSearch.Content\PCSearch.Content.csproj" />
+    <ProjectReference Include="..\PCSearch.Database\PCSearch.Database.csproj" />
+    <ProjectReference Include="..\PCSearch.Duplicates\PCSearch.Duplicates.csproj" />
+    <ProjectReference Include="..\PCSearch.Face\PCSearch.Face.csproj" />
+    <ProjectReference Include="..\PCSearch.Indexer\PCSearch.Indexer.csproj" />
+    <ProjectReference Include="..\PCSearch.Media\PCSearch.Media.csproj" />
+    <ProjectReference Include="..\PCSearch.Ocr\PCSearch.Ocr.csproj" />
+    <ProjectReference Include="..\PCSearch.Organizer\PCSearch.Organizer.csproj" />
+    <ProjectReference Include="..\PCSearch.Semantic\PCSearch.Semantic.csproj" />
+    <ProjectReference Include="..\PCSearch.Visual\PCSearch.Visual.csproj" />
+    <ProjectReference Include="..\PCSearch.Shared\PCSearch.Shared.csproj" />
+    <ProjectReference Include="..\PCSearch.Windows\PCSearch.Windows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.11" />
+  </ItemGroup>
+  <Target Name="BuildContentWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.ContentWorker\PCSearch.ContentWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration)" />
+  </Target>
+  <Target Name="CopyContentWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <ContentWorkerFiles Include="..\PCSearch.ContentWorker\bin\$(Configuration)\net10.0-windows\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ContentWorkerFiles)"
+          DestinationFiles="@(ContentWorkerFiles->'$(OutDir)ContentWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="BuildOcrWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.OcrWorker\PCSearch.OcrWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="BuildDuplicateWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.DuplicateWorker\PCSearch.DuplicateWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="CopyDuplicateWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <DuplicateWorkerFiles Include="..\PCSearch.DuplicateWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DuplicateWorkerFiles)"
+          DestinationFiles="@(DuplicateWorkerFiles->'$(OutDir)DuplicateWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyOcrWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <OcrWorkerFiles Include="..\PCSearch.OcrWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+      <OcrModelFiles Include="..\..\models\ocr\tessdata\*.traineddata" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OcrWorkerFiles)"
+          DestinationFiles="@(OcrWorkerFiles->'$(OutDir)OcrWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(OcrModelFiles)"
+          DestinationFolder="$(OutDir)OcrWorker\tessdata"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="BuildSemanticWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.SemanticWorker\PCSearch.SemanticWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="CopySemanticWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <SemanticWorkerFiles Include="..\PCSearch.SemanticWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+      <SemanticModelFiles Include="..\..\models\semantic\multilingual-e5-small\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SemanticWorkerFiles)"
+          DestinationFiles="@(SemanticWorkerFiles->'$(OutDir)SemanticWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SemanticModelFiles)"
+          DestinationFolder="$(OutDir)SemanticWorker"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="BuildVisualWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.VisualWorker\PCSearch.VisualWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="BuildFaceWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.FaceWorker\PCSearch.FaceWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="CopyFaceWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <FaceWorkerFiles Include="..\PCSearch.FaceWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+      <FaceModelFiles Include="..\..\models\face\yunet\face_detection_yunet_2023mar.onnx" />
+      <FaceModelFiles Include="..\..\models\face\face-reidentification-retail-0095\face-reidentification-retail-0095.onnx" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FaceWorkerFiles)"
+          DestinationFiles="@(FaceWorkerFiles->'$(OutDir)FaceWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(FaceModelFiles)"
+          DestinationFolder="$(OutDir)FaceWorker"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyVisualWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <VisualWorkerFiles Include="..\PCSearch.VisualWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+      <VisualModelFiles Include="..\..\models\visual\siglip2-base-patch32-256\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(VisualWorkerFiles)"
+          DestinationFiles="@(VisualWorkerFiles->'$(OutDir)VisualWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(VisualModelFiles)"
+          DestinationFolder="$(OutDir)VisualWorker"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="BuildMediaWorker" BeforeTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <MSBuild Projects="..\PCSearch.MediaWorker\PCSearch.MediaWorker.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64" />
+  </Target>
+  <Target Name="CopyMediaWorker" AfterTargets="Build" Condition="'$(RuntimeIdentifier)' == ''">
+    <ItemGroup>
+      <MediaWorkerFiles Include="..\PCSearch.MediaWorker\bin\$(Configuration)\net10.0-windows\win-x64\**\*" />
+      <MediaModelFiles Include="..\..\models\media\whisper-tiny-q5_1\ggml-tiny-q5_1.bin" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MediaWorkerFiles)"
+          DestinationFiles="@(MediaWorkerFiles->'$(OutDir)MediaWorker\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(MediaModelFiles)"
+          DestinationFolder="$(OutDir)MediaWorker"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>
