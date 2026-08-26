@@ -25,11 +25,22 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Prepare the pinned test host path
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path .tools -Force | Out-Null
+          New-Item -ItemType Junction -Path .tools\dotnet -Target $env:DOTNET_ROOT | Out-Null
+
       - name: Restore
         run: dotnet restore PCSearch.sln
 
       - name: Build Release
         run: dotnet build PCSearch.sln -c Release --no-restore --nologo
 
+      # Several isolation tests intentionally launch the Debug worker binaries
+      # from a clean checkout. Build that layout explicitly before testing.
+      - name: Build isolated test workers
+        run: dotnet build PCSearch.sln -c Debug --no-restore --nologo
+
       - name: Run tests serially
-        run: dotnet test PCSearch.sln -c Release --no-build --nologo -m:1 --logger "console;verbosity=minimal"
+        run: dotnet test PCSearch.sln -c Debug --no-build --nologo -m:1 --logger "console;verbosity=minimal"
